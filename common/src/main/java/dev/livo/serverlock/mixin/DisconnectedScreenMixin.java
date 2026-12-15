@@ -58,7 +58,7 @@ public class DisconnectedScreenMixin extends Screen {
             }).build();
 
         Button optionsButton = Button.builder(Component.translatable("menu.options"), _ ->
-            this.minecraft.setScreenAndShow(new OptionsScreen(this, this.minecraft.options))).build();
+            this.minecraft.setScreenAndShow(new OptionsScreen(this, this.minecraft.options, false))).build();
 
         Button quitButton = Button.builder(Component.translatable("menu.quit"), _ -> Minecraft.getInstance().stop()).build();
 

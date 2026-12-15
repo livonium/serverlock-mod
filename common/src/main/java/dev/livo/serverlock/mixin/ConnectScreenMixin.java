@@ -31,10 +31,10 @@ public class ConnectScreenMixin extends Screen {
             target = "Lnet/minecraft/client/gui/components/Button;builder(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;"
         )
     )
-    private Button.Builder<?> QuitButtonBuilder(
+    private Button.Builder QuitButtonBuilder(
         Component message,
         Button.OnPress onPress,
-        Operation<Button.Builder<?>> original
+        Operation<Button.Builder> original
     ) {
         return original.call(
             Component.translatable("menu.quit"),
