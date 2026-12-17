@@ -7,7 +7,6 @@ import joptsimple.OptionSpec;
 import net.minecraft.Optionull;
 import net.minecraft.client.main.GameConfig;
 import net.minecraft.client.main.Main;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
@@ -16,7 +15,7 @@ import org.spongepowered.asm.mixin.Shadow;
 public class MainClassMixin {
 
     @Shadow
-    private static @Nullable String unescapeJavaArgument(@Nullable String arg) {
+    private static String unescapeJavaArgument(String arg) {
         throw new UnsupportedOperationException("Implemented via mixin");
     }
 

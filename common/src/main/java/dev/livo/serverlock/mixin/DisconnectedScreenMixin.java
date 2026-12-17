@@ -38,7 +38,7 @@ public class DisconnectedScreenMixin extends Screen {
         )
     )
     private <T extends LayoutElement> T disconnetedScreenLayout(LinearLayout layout, T backButton, Operation<T> original) {
-        Button reconnectButton = Button.builder(Component.translatable("selectServer.select"), _ ->
+        Button reconnectButton = Button.builder(Component.translatable("selectServer.select"), unused ->
             {
                 ServerAddress sa = ServerAddress.parseString(ServerLockMod.ServerIp);
 
@@ -57,10 +57,10 @@ public class DisconnectedScreenMixin extends Screen {
                 ));
             }).build();
 
-        Button optionsButton = Button.builder(Component.translatable("menu.options"), _ ->
-            this.minecraft.setScreenAndShow(new OptionsScreen(this, this.minecraft.options, false))).build();
+        Button optionsButton = Button.builder(Component.translatable("menu.options"), unused ->
+            this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options))).build();
 
-        Button quitButton = Button.builder(Component.translatable("menu.quit"), _ -> Minecraft.getInstance().stop()).build();
+        Button quitButton = Button.builder(Component.translatable("menu.quit"), unused -> Minecraft.getInstance().stop()).build();
 
         layout.addChild(reconnectButton);
         layout.addChild(optionsButton);

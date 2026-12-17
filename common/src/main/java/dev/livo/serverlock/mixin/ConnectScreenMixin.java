@@ -38,7 +38,7 @@ public class ConnectScreenMixin extends Screen {
     ) {
         return original.call(
             Component.translatable("menu.quit"),
-            (Button.OnPress) _ -> {
+            (Button.OnPress) unused -> {
                 synchronized(this) {
                     this.aborted = true;
                     if (this.channelFuture != null) {

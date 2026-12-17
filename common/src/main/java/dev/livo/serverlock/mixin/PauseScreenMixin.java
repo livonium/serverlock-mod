@@ -36,7 +36,7 @@ public class PauseScreenMixin extends Screen {
     ) {
         return original.call(
             Component.translatable("menu.quit"),
-            (Button.OnPress) (_) -> this.minecraft.stop()
+            (Button.OnPress) unused -> this.minecraft.stop()
         );
     }
 }
