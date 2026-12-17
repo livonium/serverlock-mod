@@ -38,7 +38,6 @@ processResources {
     var expandProps = [
             'version'                          : version,
             'group'                            : project.group, //Else we target the task's group.
-            "package_group"                    : package_group,
             'minecraft_version'                : minecraft_version,
             'minecraft_version_range'          : minecraft_version_range,
             'fabric_loader_version'            : fabric_loader_version,
