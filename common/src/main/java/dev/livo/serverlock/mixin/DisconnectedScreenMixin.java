@@ -52,7 +52,8 @@ public class DisconnectedScreenMixin extends Screen {
                     this.minecraft,
                     sa,
                     sd,
-                    false
+                    false,
+                    null
                 ));
             }).build();
 
