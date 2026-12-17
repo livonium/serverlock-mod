@@ -1,18 +1,11 @@
 pluginManagement {
     repositories {
+        maven {
+            name = 'Fabric'
+            url = uri('https://maven.fabricmc.net')
+        }
         gradlePluginPortal()
         mavenCentral()
-        exclusiveContent {
-            forRepository {
-                maven {
-                    name = 'Fabric'
-                    url = uri('https://maven.fabricmc.net')
-                }
-            }
-            filter {
-                includeGroupAndSubgroups('net.fabricmc')
-            }
-        }
     }
 }
 
@@ -25,5 +18,5 @@ rootProject.name = 'ServerLock-Mod'
 includeBuild('build-logic')
 include('common')
 include('fabric')
-include('neoforge')
+include('forge')
 

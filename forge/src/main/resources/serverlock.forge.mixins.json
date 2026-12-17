@@ -1,7 +1,8 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "dev.livo.serverlock.neoforge.mixin",
+  "package": "dev.livo.serverlock.forge.mixin",
+  "refmap": "serverlock.forge.refmap.json",
   "compatibilityLevel": "JAVA_${java_version}",
   "mixins": [],
   "client": [

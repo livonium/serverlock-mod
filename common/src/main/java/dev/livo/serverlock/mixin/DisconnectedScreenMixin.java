@@ -5,8 +5,8 @@ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.livo.serverlock.ServerLockMod;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.layouts.GridLayout;
 import net.minecraft.client.gui.layouts.LayoutElement;
-import net.minecraft.client.gui.layouts.LinearLayout;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.Screen;
@@ -34,10 +34,10 @@ public class DisconnectedScreenMixin extends Screen {
         ),
         at = @At(
             value = "INVOKE:ONE",
-            target = "Lnet/minecraft/client/gui/layouts/LinearLayout;addChild(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;"
+            target = "Lnet/minecraft/client/gui/layouts/GridLayout$RowHelper;addChild(Lnet/minecraft/client/gui/layouts/LayoutElement;)Lnet/minecraft/client/gui/layouts/LayoutElement;"
         )
     )
-    private <T extends LayoutElement> T disconnetedScreenLayout(LinearLayout layout, T backButton, Operation<T> original) {
+    private <T extends LayoutElement> T disconnetedScreenLayout(GridLayout.RowHelper rowHelper, T backButton, Operation<T> original) {
         Button reconnectButton = Button.builder(Component.translatable("selectServer.select"), unused ->
             {
                 ServerAddress sa = ServerAddress.parseString(ServerLockMod.ServerIp);
@@ -45,7 +45,7 @@ public class DisconnectedScreenMixin extends Screen {
                 ServerData sd = new ServerData(
                     "ServerLock Server",
                     sa.toString(),
-                    ServerData.Type.OTHER);
+                    false);
 
                 this.minecraft.execute(() -> ConnectScreen.startConnecting(
                     this,
@@ -61,9 +61,9 @@ public class DisconnectedScreenMixin extends Screen {
 
         Button quitButton = Button.builder(Component.translatable("menu.quit"), unused -> Minecraft.getInstance().stop()).build();
 
-        layout.addChild(reconnectButton);
-        layout.addChild(optionsButton);
-        layout.addChild(quitButton);
+        rowHelper.addChild(reconnectButton);
+        rowHelper.addChild(optionsButton);
+        rowHelper.addChild(quitButton);
 
         return backButton;
     }

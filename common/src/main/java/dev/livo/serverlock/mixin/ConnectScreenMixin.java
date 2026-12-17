@@ -12,8 +12,6 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
-import static net.minecraft.client.gui.screens.ConnectScreen.ABORT_CONNECTION;
-
 @Mixin(ConnectScreen.class)
 public class ConnectScreenMixin extends Screen {
     @Shadow private boolean aborted;
@@ -47,7 +45,7 @@ public class ConnectScreenMixin extends Screen {
                     }
 
                     if (this.connection != null) {
-                        this.connection.disconnect(ABORT_CONNECTION);
+                        this.connection.disconnect(Component.translatable("connect.aborted"));
                     }
                 }
                 this.minecraft.stop();

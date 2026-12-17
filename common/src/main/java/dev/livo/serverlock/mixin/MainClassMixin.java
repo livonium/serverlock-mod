@@ -14,17 +14,6 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Main.class)
 public class MainClassMixin {
-
-    @Shadow
-    private static String unescapeJavaArgument(String arg) {
-        throw new UnsupportedOperationException("Implemented via mixin");
-    }
-
-    @Shadow
-    private static <T> T parseArgument(OptionSet optionSet, OptionSpec<T> optionSpec) {
-        throw new UnsupportedOperationException("Implemented via mixin");
-    }
-
     @WrapOperation(
         method = "main",
         at = @At(
