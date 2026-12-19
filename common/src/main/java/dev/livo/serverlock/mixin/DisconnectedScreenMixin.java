@@ -7,12 +7,9 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.layouts.LayoutElement;
 import net.minecraft.client.gui.layouts.LinearLayout;
-import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.DisconnectedScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.options.OptionsScreen;
-import net.minecraft.client.multiplayer.ServerData;
-import net.minecraft.client.multiplayer.resolver.ServerAddress;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -38,29 +35,14 @@ public class DisconnectedScreenMixin extends Screen {
         )
     )
     private <T extends LayoutElement> T disconnetedScreenLayout(LinearLayout layout, T backButton, Operation<T> original) {
-        Button reconnectButton = Button.builder(Component.translatable("selectServer.select"), _ ->
-            {
-                ServerAddress sa = ServerAddress.parseString(ServerLockMod.ServerIp);
+        Button reconnectButton = Button.builder(Component.translatable("selectServer.select"),
+            _ -> ServerLockMod.connectToServer(this, this.minecraft)).build();
 
-                ServerData sd = new ServerData(
-                    "ServerLock Server",
-                    sa.toString(),
-                    ServerData.Type.OTHER);
+        Button optionsButton = Button.builder(Component.translatable("menu.options"),
+            _ -> this.minecraft.setScreenAndShow(new OptionsScreen(this, this.minecraft.options, false))).build();
 
-                this.minecraft.execute(() -> ConnectScreen.startConnecting(
-                    this,
-                    this.minecraft,
-                    sa,
-                    sd,
-                    false,
-                    null
-                ));
-            }).build();
-
-        Button optionsButton = Button.builder(Component.translatable("menu.options"), _ ->
-            this.minecraft.setScreenAndShow(new OptionsScreen(this, this.minecraft.options, false))).build();
-
-        Button quitButton = Button.builder(Component.translatable("menu.quit"), _ -> Minecraft.getInstance().stop()).build();
+        Button quitButton = Button.builder(Component.translatable("menu.quit"),
+            _ -> Minecraft.getInstance().stop()).build();
 
         layout.addChild(reconnectButton);
         layout.addChild(optionsButton);

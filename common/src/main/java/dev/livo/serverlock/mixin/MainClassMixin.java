@@ -26,14 +26,14 @@ public class MainClassMixin {
     }
 
     /**
-     * @author Livonium
+     * @author livonium
      * @reason Force Minecraft to always quick join a server (ServerLock).
      */
     @Overwrite
     private static GameConfig.QuickPlayVariant getQuickPlayVariant(OptionSet optionSet, OptionSpec<String> quickPlaySingleplayerOption, OptionSpec<String> quickPlayMultiplayerOption, OptionSpec<String> quickPlayRealmsOption) {
         ServerLockMod.ServerIp = optionSet.has(quickPlayMultiplayerOption)
             ? unescapeJavaArgument(parseArgument(optionSet, quickPlayMultiplayerOption))
-            : Config.load().ip();
+            : Config.getInstance().ip();
 
         return Optionull.mapOrDefault(ServerLockMod.ServerIp, GameConfig.QuickPlayMultiplayerData::new, GameConfig.QuickPlayVariant.DISABLED);
     }
