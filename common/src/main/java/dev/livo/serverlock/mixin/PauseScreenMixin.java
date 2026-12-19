@@ -3,17 +3,12 @@ package dev.livo.serverlock.mixin;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.PauseScreen;
 import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.reporting.DraftIconButton;
-import net.minecraft.client.multiplayer.chat.report.Report;
 import net.minecraft.network.chat.Component;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 // import org.spongepowered.asm.mixin.injection.Slice;
-
-import java.util.function.Predicate;
 
 @Mixin(PauseScreen.class)
 public class PauseScreenMixin extends Screen {
@@ -30,25 +25,18 @@ public class PauseScreenMixin extends Screen {
 //            )
 //        ),
         at = @At(
-            value = "NEW",
-            target = "(IILnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;Lnet/minecraft/client/gui/components/Tooltip;Ljava/util/function/Predicate;)Lnet/minecraft/client/gui/screens/reporting/DraftIconButton;"
+            value = "INVOKE:LAST",
+            target = "Lnet/minecraft/client/gui/components/Button;builder(Lnet/minecraft/network/chat/Component;Lnet/minecraft/client/gui/components/Button$OnPress;)Lnet/minecraft/client/gui/components/Button$Builder;"
         )
     )
-    private DraftIconButton quitDraftIconButton(
-        int width,
-        int height,
+    private Button.Builder quitButton(
         Component message,
         Button.OnPress onPress,
-        Tooltip tooltip,
-        Predicate<Report> isRelevant,
-        Operation<DraftIconButton> original
+        Operation<Button.Builder> original
     ) {
         return original.call(
-            width,
-            height,
             Component.translatable("menu.quit"),
-            (Button.OnPress) (_) -> this.minecraft.stop(),
-            null,
-            (Predicate<Report>) (_) -> false);
+            (Button.OnPress) (_) -> this.minecraft.stop()
+        );
     }
 }
