@@ -9,7 +9,8 @@
     "DisconnectedScreenMixin",
     "MainClassMixin",
     "ConnectScreenMixin",
-    "DeathScreenMixin"
+    "DeathScreenMixin",
+    "MinecraftClassMixin"
   ],
   "server": [],
   "injectors": {
