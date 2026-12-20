@@ -39,7 +39,7 @@ public class MainClassMixin {
         String realms,
         Operation<GameConfig.QuickPlayData> original)
     {
-        ServerLockMod.ServerIp = multiplayer != null? multiplayer : Config.load().ip();
+        ServerLockMod.ServerIp = multiplayer != null? multiplayer : Config.getInstance().ip();
         return original.call(path, null, ServerLockMod.ServerIp, null);
     }
 }
