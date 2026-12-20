@@ -20,8 +20,9 @@ Currently, ServerLock supports the following Minecraft releases:
 * 1.20.4, 1.20.6 (individual branches)
 * 1.21, 1.21.1, 1.21.2, 1.21.3, 1.21.4, 1.21.5 (`1.21-1.21.5` branch)
 * 1.21.6, 1.21.7, 1.21.8, 1.21.9, 1.21.10, 1.21.11 (`1.21.6-1.21.11` branch)
-* 26.1, 26.1.1, 26.1.2, 26.2, 26.3 (`26.1-26.2` branch)
-* 26.3, 26.4, 26.4.1 (`26.3+` branch)
+* 26.1, 26.1.1, 26.1.2, 26.2 (`26.1-26.2` branch)
+* 26.3 (`26.3` branch)
+* 26.4, 26.4.1 (`26.4+` branch)
 
 There are currently *no plans* to add support for individual snapshots, as those break often
 and aren't played much after new ones come out. There are also currently *no plans* to support
