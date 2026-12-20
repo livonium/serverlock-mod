@@ -1,3 +1,5 @@
+import groovy.json.JsonOutput
+
 plugins {
     id 'java-library'
     id 'maven-publish'
@@ -32,6 +34,10 @@ jar {
 }
 
 processResources {
+    def creditsJson = JsonOutput.toJson(
+        project.property('credits').split(',').collect { it.trim() }.findAll { !it.isEmpty() }
+    )
+
     var expandProps = [
             'version'                          : version,
             'group'                            : project.group, //Else we target the task's group.
@@ -48,7 +54,10 @@ processResources {
             'neoforge_loader_version_range'    : neoforge_loader_version_range,
             'neoforge_minecraft_version_range' : neoforge_minecraft_version_range,
             'credits'                          : credits,
-            'java_version'                     : java_version
+            'credits_json'                     : creditsJson,
+            'java_version'                     : java_version,
+            'git_repo_url'                     : git_repo_url,
+            'git_issue_url'                    : git_issue_url
     ]
 
     var jsonExpandProps = expandProps.collectEntries {
