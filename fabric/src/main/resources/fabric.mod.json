@@ -7,8 +7,10 @@
     "authors": [
         "${mod_author}"
     ],
+    "contributors": ${credits_json},
     "contact": {
-        "sources": "https://https://git.livo.dev/livonium/serverlock-mod"
+        "sources": "${git_repo_url}",
+        "issues": "${git_issue_url}"
     },
     "license": "${license}",
     "icon": "assets/${mod_id}/icon.png",
