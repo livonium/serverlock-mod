@@ -38,28 +38,14 @@ public class DisconnectedScreenMixin extends Screen {
         )
     )
     private <T extends LayoutElement> T disconnetedScreenLayout(GridLayout.RowHelper rowHelper, T backButton, Operation<T> original) {
-        Button reconnectButton = Button.builder(Component.translatable("selectServer.select"), unused ->
-            {
-                ServerAddress sa = ServerAddress.parseString(ServerLockMod.ServerIp);
+        Button reconnectButton = Button.builder(Component.translatable("selectServer.select"),
+            unused -> ServerLockMod.connectToServer(this, this.minecraft)).build();
 
-                ServerData sd = new ServerData(
-                    "ServerLock Server",
-                    sa.toString(),
-                    false);
+        Button optionsButton = Button.builder(Component.translatable("menu.options"),
+            unused -> this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options))).build();
 
-                this.minecraft.execute(() -> ConnectScreen.startConnecting(
-                    this,
-                    this.minecraft,
-                    sa,
-                    sd,
-                    false
-                ));
-            }).build();
-
-        Button optionsButton = Button.builder(Component.translatable("menu.options"), unused ->
-            this.minecraft.setScreen(new OptionsScreen(this, this.minecraft.options))).build();
-
-        Button quitButton = Button.builder(Component.translatable("menu.quit"), unused -> Minecraft.getInstance().stop()).build();
+        Button quitButton = Button.builder(Component.translatable("menu.quit"),
+            unused -> Minecraft.getInstance().stop()).build();
 
         rowHelper.addChild(reconnectButton);
         rowHelper.addChild(optionsButton);

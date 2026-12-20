@@ -4,12 +4,9 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.livo.serverlock.ServerLockMod;
 import dev.livo.serverlock.config.Config;
-import joptsimple.OptionSet;
-import joptsimple.OptionSpec;
 import net.minecraft.client.main.GameConfig;
 import net.minecraft.client.main.Main;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(Main.class)
@@ -28,7 +25,7 @@ public class MainClassMixin {
         String realms,
         Operation<GameConfig.QuickPlayData> original)
     {
-        ServerLockMod.ServerIp = multiplayer != null? multiplayer : Config.load().ip();
+        ServerLockMod.ServerIp = multiplayer != null? multiplayer : Config.getInstance().ip();
         return original.call(path, null, ServerLockMod.ServerIp, null);
     }
 }
