@@ -11,7 +11,8 @@ import java.nio.file.Path;
 
 public record Config(
     String ip,
-    @SerializedName("force_title_screen_redirect") boolean forceTitleScreenRedirect
+    @SerializedName("force_title_screen_redirect") boolean forceTitleScreenRedirect,
+    @SerializedName("show_minecraft_logo_while_connecting") boolean showMinecraftLogoWhileConnecting
 ) {
     private static final Path EXTERNAL_CONFIG_PATH = Path.of("config", "serverlock.json");
     private static final String INTERNAL_CONFIG_RESOURCE_PATH = "/assets/serverlock/config.json";

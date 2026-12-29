@@ -1,3 +1,5 @@
 {
-  "ip": "localhost:25565"
+  "ip": "localhost:25565",
+  "show_minecraft_logo_while_connecting": true,
+  "force_title_screen_redirect": false
 }
